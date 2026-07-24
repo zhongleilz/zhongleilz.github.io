@@ -215,6 +215,8 @@
       }
 
       .table img, .table video {
+        display: block;
+        width: 100%;
         border-radius: 8px;
         max-width: 100%;
         height: auto;
@@ -540,6 +542,7 @@
       #publications-table small,
       #publications-table em,
       #publications-table .pub-links,
+      #publications-table .pub-footnote,
       #publications-table .pub-note {
         display: block;
         line-height: 1.4;
@@ -551,6 +554,19 @@
       #publications-table small { margin-bottom: 3px; }
       #publications-table em { margin-bottom: 3px; }
       #publications-table .pub-links { margin-bottom: 3px; }
+      #publications-table .equal-contrib-mark {
+        color: inherit;
+        font-size: 0.82em;
+        font-weight: 700;
+        vertical-align: super;
+        line-height: 0;
+        margin-left: 1px;
+      }
+      #publications-table .pub-footnote {
+        color: #8a8f98;
+        font-size: 0.9em;
+        font-style: italic;
+      }
 
       /* Ensure "Coming soon" matches pub-links typography */
       #publications-table .pub-coming-soon {
@@ -639,7 +655,9 @@
             var conf = r.querySelector('.conf-highlight');
             var text = conf ? (conf.textContent || '') : (r.textContent || '');
             var m = text.match(/\b(19|20)\d{2}\b/);
-            return m ? parseInt(m[0], 10) : 0;
+            if(m) return parseInt(m[0], 10);
+            var dataYear = r.getAttribute('data-year');
+            return dataYear ? parseInt(dataYear, 10) || 0 : 0;
           } catch(e){
             return 0;
           }
@@ -758,7 +776,37 @@
           </div>
 
           <table class="table" id="publications-table">
-      <tr data-cats="animation">
+            <tr data-cats="animation selected">
+              <td style="width: 30%; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">
+                <video muted autoplay loop style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                  <source src="images/anyact.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </td>
+              <td style="width: 70%; vertical-align: middle; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+                <a href="https://anyact.github.io/" class="fw-bold">AnyAct: Towards Human Reenactment of Character Motion From Video</a>
+                <small>
+                  <a href="https://scholar.google.com/citations?user=eALObLQAAAAJ&hl=en">Liuhan Chen<span class="equal-contrib-mark">*</span></a>,
+                  <strong>Lei Zhong<span class="equal-contrib-mark">*</span></strong>,
+                  <a href="https://jiawei22.github.io/">Jiawei Wang</a>,
+                  <a href="https://chingswy.github.io/">Qing Shuai</a>,
+                  <a href="https://yuanli2333.github.io/">Li Yuan</a>,
+                  <span aria-hidden="true">&hellip;</span><span class="visually-hidden">, and others,</span>
+                  <a href="https://anyact.github.io/">Kanglin Liu</a>
+                </small>
+                <em><span class="conf-highlight">SIGGRAPH Asia 2026</span></em>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2605.15497">Paper</a>
+                  <span class="sep">/</span>
+                  <a href="https://anyact.github.io/">Project</a>
+                  <span class="sep">/</span>
+                  <a href="https://www.youtube.com/watch?v=pA14g99KsNY">Video</a>
+                </div>
+                <div class="pub-footnote">* Equal contribution</div>
+              </td>
+            </tr>
+
+            <tr data-cats="animation">
               <td style="width: 30%;">
                 <video muted autoplay loop style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
                   <source src="images/DancingBox.mp4" type="video/mp4">
@@ -786,26 +834,6 @@
                 </div>
                 <div class="pub-note">
                   Honorable Mention Award
-                </div>
-              </td>
-            </tr>
-
-      <tr data-cats="animation">
-              <td style="width: 30%;">
-                <img src="images/mulSMo_teaser.jpg" alt="MulSMo teaser">
-              </td>
-              <td style="width: 70%; vertical-align: middle;">
-                <a href="https://arxiv.org/abs/2412.09901" class="fw-bold">MulSMo: Multimodal Stylized Motion Generation by Bidirectional Control Flow</a>
-                <small>
-                  <a href="https://scholar.google.com/citations?user=U8f81zQAAAAJ&hl=en/">Zhe Li</a>, 
-                  <a href="https://ericguo5513.github.io/">Yisheng He</a>, 
-                  <strong>Lei Zhong</strong>,
-                  <span aria-hidden="true">&hellip;</span><span class="visually-hidden">, and others,</span>
-                  <a href="https://weihao-yuan.com/">Weihao Yuan</a>
-                </small>
-                <em><span class="conf-highlight">Arxiv 2024</span></em>
-                <div class="pub-links">
-                  <a href="https://arxiv.org/abs/2412.09901">Paper</a>
                 </div>
               </td>
             </tr>
@@ -912,7 +940,27 @@
               </td>
             </tr>
 
-      <tr data-cats="animation selected">
+            <tr data-cats="animation" data-year="2024">
+              <td style="width: 30%;">
+                <img src="images/mulSMo_teaser.jpg" alt="MulSMo teaser">
+              </td>
+              <td style="width: 70%; vertical-align: middle;">
+                <a href="https://arxiv.org/abs/2412.09901" class="fw-bold">MulSMo: Multimodal Stylized Motion Generation by Bidirectional Control Flow</a>
+                <small>
+                  <a href="https://scholar.google.com/citations?user=U8f81zQAAAAJ&hl=en/">Zhe Li</a>, 
+                  <a href="https://ericguo5513.github.io/">Yisheng He</a>, 
+                  <strong>Lei Zhong</strong>,
+                  <span aria-hidden="true">&hellip;</span><span class="visually-hidden">, and others,</span>
+                  <a href="https://weihao-yuan.com/">Weihao Yuan</a>
+                </small>
+                <em><span class="conf-highlight">IEEE Transactions on Image Processing</span></em>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2412.09901">Paper</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cats="animation selected">
               <td style="width: 30%;">
                 <video muted autoplay loop style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
                   <source src="images/SMooDi.mp4" type="video/mp4">
