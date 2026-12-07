@@ -650,7 +650,7 @@
 
         function getYearFromRow(r){
           // Try to extract a 4-digit year from the conference line
-          // e.g., "CVPR 2026" or "(Proc. SIGGRAPH 2025)" or "Arxiv 2024"
+          // e.g., "CVPR 2026" or "(Proc. SIGGRAPH 2025)" or "arXiv 2024"
           try {
             var conf = r.querySelector('.conf-highlight');
             var text = conf ? (conf.textContent || '') : (r.textContent || '');
@@ -776,6 +776,34 @@
           </div>
 
           <table class="table" id="publications-table">
+            <tr data-cats="animation" data-year="2026">
+              <td style="width: 30%;">
+                <video muted autoplay loop playsinline preload="metadata" poster="images/messi.jpg" aria-label="MESSI: dribbling, stopping, turning and shooting" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                  <source src="images/messi.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </td>
+              <td style="width: 70%; vertical-align: middle;">
+                <a href="https://neu-3dvi.github.io/MESSI/" class="fw-bold">MESSI: Multi-Expert Soccer Skill Integration for Physics-Based Character Control</a>
+                <small>
+                  <a href="https://xiaogangpeng.github.io/">Xiaogang Peng<span class="equal-contrib-mark">*</span></a>,
+                  <a href="https://www.linkedin.com/in/jiaqi-zou-35a391321/">Jiaqi Zou<span class="equal-contrib-mark">*</span></a>,
+                  <a href="https://zhongleilz.github.io/"><strong>Lei Zhong</strong></a>,
+                  <a href="https://sirui-xu.github.io/">Sirui Xu</a>,
+                  <a href="https://jianghz.me/">Huaizu Jiang</a>
+                </small>
+                <em><span class="conf-highlight">arXiv 2026</span></em>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2611.33011">Paper</a>
+                  <span class="sep">/</span>
+                  <a href="https://neu-3dvi.github.io/MESSI/">Project</a>
+                  <span class="sep">/</span>
+                  <a href="https://github.com/neu-3dvi/MESSI">Code</a>
+                </div>
+                <div class="pub-footnote">* Equal contribution</div>
+              </td>
+            </tr>
+
             <tr data-cats="animation selected">
               <td style="width: 30%; border-top-left-radius: 10px; border-bottom-left-radius: 10px;">
                 <video muted autoplay loop style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
@@ -883,7 +911,7 @@
                   <strong>Lei Zhong</strong>,
                   <a href="https://toytiny.github.io/">Fangqiang Ding</a>
                 </small>
-                <em><span class="conf-highlight">ArXiv 2026</span></em>
+                <em><span class="conf-highlight">arXiv 2026</span></em>
                 <div class="pub-links">
                   <a href="https://arxiv.org/pdf/2603.14294">Paper</a>
                   <span class="sep">/</span>
